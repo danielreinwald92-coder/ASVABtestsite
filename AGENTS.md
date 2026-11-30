@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Mission ASVAB - Static HTML/JS practice test site for military applicants preparing for the Armed Services Vocational Aptitude Battery. Deployed on Vercel at `https://www.missionasvab.org`; the bare domain permanently redirects to `www`.
+Mission ASVAB - Static HTML/JS practice test site for military applicants preparing for the Armed Services Vocational Aptitude Battery. Deployed on Cloudflare Workers static assets from GitHub `main` at `https://www.missionasvab.org`; the bare domain permanently redirects to `www`.
 
 ## Core Features
 
@@ -50,6 +50,7 @@ js/
 ├── admin.js  dashboard.js  # Admin panel + user dashboard logic
 ├── page-*.js               # Per-page logic (externalized; NO inline <script> — see CSP rule below)
 ├── focus-trap.js  mobile-menu.js  sw-register.js  year.js  # shared UI/PWA helpers
+js/analytics.js            # External GTM bootstrap (GTM-KV4C7MHR); GA4 configured in GTM
 css/shared.css              # Shared :root tokens, nav, mobile menu, reduced-motion, focus styles
 service-worker.js           # App-shell offline cache (bypasses Supabase/cross-origin/admin)
 manifest.json  robots.txt  .vercelignore
@@ -74,14 +75,15 @@ npm test                       # Run the node:test + jsdom unit suite (197 tests
 npm run test:e2e               # Run Playwright against all pages + the guest AFQT flow
 node scripts/validate-site.js  # Validate quiz data + scoring contracts (also a Vercel build gate)
 node scripts/check-no-inline-js.js  # Verify no inline JS (required by the strict CSP)
-git push                       # main auto-deploys to Vercel (build runs unit + validation + CSP gates)
+git push                       # main auto-deploys to Cloudflare Workers; verify Workers Builds + CI
 ```
 
 **Release step:** any deploy that changes an existing JS file must bump `CACHE_VERSION` in
 `service-worker.js` — subresources are cache-first, so without a bump the first post-deploy
 load runs fresh HTML against stale cached JS.
 
-CI (`.github/workflows/ci.yml`) runs `npm ci → unit tests → Playwright → validate-site → check-no-inline-js` on push/PR.
+Cloudflare Workers Builds runs `node scripts/build-dist.js` and deploys `dist/` using `wrangler.jsonc`.
+CI uses Ubuntu 24.04 for Playwright compatibility. CI (`.github/workflows/ci.yml`) runs `npm ci → unit tests → Playwright → validate-site → check-no-inline-js` on push/PR.
 
 ## Documentation Maintenance
 

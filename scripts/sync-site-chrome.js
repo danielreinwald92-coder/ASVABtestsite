@@ -224,6 +224,9 @@ function ensureScripts(src, kind) {
 // AdSense site-ownership tag (publisher ID must match js/ads.js and ads.txt).
 const ADSENSE_META = '<meta name="google-adsense-account" content="ca-pub-8948364365187280">';
 function ensureHeadMeta(src) {
+  if (!src.includes('src="/js/analytics.js"')) {
+    src = src.replace('<head>', '<head>\n  <script src="/js/analytics.js"></script>');
+  }
   if (src.includes('name="google-adsense-account"')) return src;
   return src.replace(/(<meta name="viewport"[^>]*>)/, `$1\n  ${ADSENSE_META}`);
 }

@@ -1,15 +1,21 @@
 # Mission ASVAB — Current Project State
 
-Last verified: November 24, 2026
+Last verified: November 29, 2026
 
 This is the compact handoff index for a new development session. Read `AGENTS.md` or
 `CLAUDE.md` first for binding rules, then use this file to locate current implementation
 state and remaining priorities. Historical files under `docs/superpowers/` explain how
 features were built; unchecked boxes there are not the current work queue.
 
+## Analytics setup
+
+- Google Tag Manager container `GTM-KV4C7MHR` is loaded by `js/analytics.js` on all pages except admin. The shared chrome generator preserves the head tag on generated pages.
+- The published container response includes GA4 Measurement ID `G-194WWZH8T0`. Installing the container loads its published tags; verify an actual collection request after deployment.
+- CSP allows the GTM loader and GA4 collection endpoints; inline scripts remain prohibited. Verify GA4 Realtime after deployment and container publication.
+
 ## Production Baseline
 
-- Static HTML/JavaScript application deployed from `main` to Vercel. The canonical production
+- Static HTML/JavaScript application deployed from GitHub `main` to Cloudflare Workers static assets (`mission-asvab`). Workers Builds publishes `dist/` using `wrangler.jsonc`; GitHub CI validates on Ubuntu 24.04 (pinned for Playwright compatibility). The canonical production
   URL is `https://www.missionasvab.org`; the bare domain permanently redirects to `www`.
 - Thirty-five root pages plus 99 generated job pages in `jobs/`; account and admin data use Supabase project `rcspwkmrtukblvvdifer`.
 - SEO foundation pass (Sep 2026): complete OG/twitter/favicon metadata and JSON-LD on all public
