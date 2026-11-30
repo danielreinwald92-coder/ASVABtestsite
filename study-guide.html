@@ -973,7 +973,7 @@
       <a href="asvab-score-requirements.html">Military Jobs by Score</a>
       <a href="my-options.html">See My Job Options</a>
       <a href="resources.html">All Free Resources</a>
-      <a href="about.html">About the ASVAB</a>
+      <a href="about.html">About Mission ASVAB</a>
       <a href="login.html" data-nav-account>Log in</a>
     </div>
     <div class="mobile-menu-group">
@@ -1011,7 +1011,7 @@
     <div class="view active" id="home-view">
       <div class="welcome">
         <h1>Learn the <span>ASVAB</span></h1>
-        <p>Free study guides with no registration required. Choose a subject to start learning.</p>
+        <p>Choose an interactive course to track lessons and checkpoints, or <a href="#full-lessons">read the full subject guides</a>. Every lesson is free, with no registration required.</p>
       </div>
       <!-- Static course cards so the grid has its final height before js/courses.js loads (no layout shift); page-study-guide.js replaces them. tests/unit/study-guide-cards.test.js keeps them in sync with the course data. -->
       <div class="course-grid" id="course-grid" aria-busy="true">
@@ -1064,6 +1064,28 @@
           <div class="meta">6 chapters • 0/6 completed</div>
         </div>
       </div>
+
+      <section class="lesson-directory" id="full-lessons" aria-labelledby="full-lessons-title">
+        <h2 id="full-lessons-title">Read the full lessons</h2>
+        <p>Open a complete subject guide below for explanations, worked examples and ten practice questions with answers. These pages work without signing in or opening an interactive course. The four verbal and math subjects feed your AFQT; the technical subjects help you prepare for job-related scores.</p>
+        <ul>
+          <li><a href="asvab-arithmetic-reasoning.html">Arithmetic Reasoning: solve the word problem</a>Translate rates, ratios, percentages, work and averages into equations. Start by writing what the problem asks, then identify the quantities and their units before calculating.</li>
+          <li><a href="asvab-mathematics-knowledge.html">Mathematics Knowledge: rebuild the foundations</a>Review fractions, exponents, algebra and geometry. Work one line at a time and check an algebra answer by putting it back into the original expression.</li>
+          <li><a href="asvab-word-knowledge.html">Word Knowledge: understand words in context</a>Use roots, prefixes, synonyms and sentence clues to learn meaning. Explain why a close distractor is wrong, then return to the word later instead of memorizing a list once.</li>
+          <li><a href="asvab-paragraph-comprehension.html">Paragraph Comprehension: prove the answer from the passage</a>Identify the main idea, supporting details and reasonable inferences. A statement can be true in the real world and still be unsupported by the text you were given.</li>
+          <li><a href="asvab-general-science.html">General Science: connect the concepts</a>Study biology, chemistry, physics, earth science and space. Pair each new term with a short explanation or diagram so you understand the relationship rather than just recognize the word.</li>
+          <li><a href="asvab-auto-and-shop.html">Auto and Shop: learn what each part does</a>Review engine systems, common tools, fasteners and workshop materials. Link a component to its purpose and distinguish tools that look similar but do different jobs.</li>
+          <li><a href="asvab-mechanical-comprehension.html">Mechanical Comprehension: follow the forces</a>Explore levers, pulleys, gears, fluids and motion. Sketch the force direction first; mechanical advantage trades force for distance rather than creating free energy.</li>
+          <li><a href="asvab-electronics-information.html">Electronics Information: trace the circuit</a>Review voltage, current, resistance, power and components. Learn the difference between series and parallel circuits before applying the formulas to a diagram.</li>
+        </ul>
+      </section>
+      <section class="study-method" aria-labelledby="study-method-title">
+        <h2 id="study-method-title">Make one lesson stick</h2>
+        <p>Pick one topic from a recent practice result. Read the explanation, cover the worked answer, and solve the example on paper without a calculator. When you check it, write down whether the error came from understanding the question, choosing the method, or doing the arithmetic. Each kind of error needs a different fix.</p>
+        <p><strong>Example: percentage versus final price.</strong> A 25% discount on an $80 item is 0.25 × 80 = $20. That is the discount, so the final price is 80 − 20 = $60. Underline what the question asks before choosing between those two numbers. If you found $20 correctly but selected it as the price, practice reading the target rather than relearning multiplication.</p>
+        <p><strong>Example: evidence versus assumption.</strong> If a passage says a bus was delayed because its route was closed, it supports the conclusion that the closure caused that delay. It does not establish that every bus was late or that the route is always unreliable. In paragraph questions, choose the answer the passage supports, even if another choice sounds plausible.</p>
+        <p>Return to the topic on another day and solve a similar example without your notes. Once you can explain the method, try <a href="select-test.html">timed practice</a> to check pacing. Practice estimates help you choose what to study; your official ASVAB result determines actual eligibility.</p>
+      </section>
     </div>
 
     <div class="view" id="course-view">
@@ -1175,7 +1197,7 @@
           <li><a href="asvab-math-formulas.html">Math formula sheet</a></li>
           <li><a href="asvab-word-list.html">Vocabulary list</a></li>
           <li><a href="asvab-study-plan.html">Study plan</a></li>
-          <li><a href="about.html">About the ASVAB</a></li>
+          <li><a href="about.html">About Mission ASVAB</a></li>
           <li><a href="resources.html">All free resources</a></li>
         </ul>
       </div>
@@ -1194,7 +1216,7 @@
       </div>
     </div>
     <p class="disclaimer">This website is not affiliated with, endorsed by, or sponsored by the U.S. Department of Defense, any branch of the U.S. Armed Forces, or the official ASVAB program. "ASVAB" is a registered trademark of the U.S. Department of Defense. This is an independent practice resource only.</p>
-    <p class="copyright">&copy; <span id="year"></span> Mission ASVAB. For educational purposes only. <a href="privacy.html">Privacy policy</a></p>
+    <p class="copyright">&copy; <span id="year"></span> Mission ASVAB. For educational purposes only. <a href="privacy.html">Privacy policy</a> · <a href="about.html#contact">Contact</a></p>
   </footer>
   <!-- /site-footer -->
   <script src="js/year.js"></script>

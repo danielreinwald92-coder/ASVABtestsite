@@ -19,11 +19,12 @@ const { syncPage } = require('./sync-site-chrome.js');
 const DATA = require('../js/job-requirements.js');
 const M = require('../js/job-matcher.js');
 const B = require('../js/branch-composites.js');
+const { preparationFor, scoreWalkthrough } = require('./job-guidance.js');
 
 const root = path.resolve(__dirname, '..');
 const SITE = 'https://www.missionasvab.org/';
 const PUBLISHED = '2026-09-26';
-const MODIFIED = '2026-09-26';
+const MODIFIED = '2026-11-29';
 
 const GUIDE = {
   AR: ['asvab-arithmetic-reasoning.html', 'Arithmetic Reasoning'],
@@ -58,7 +59,7 @@ function branchFile(key) { return `${key}-asvab-scores.html`; }
 function sourceOf(branch, job) { return (job && job.sourceOverride) || branch.source; }
 
 function sourceLine(src) {
-  return `<p class="job-source">Source: <a href="${esc(src.url)}" rel="noopener">${esc(src.title)}</a>, ${esc(src.edition)}.</p>`;
+  return `<p class="job-source">Source: <a href="${esc(src.url)}" rel="noopener">${esc(src.title)}</a>, ${esc(src.edition.replace(', the most recent edition available to the public', ' (historical public source)'))}.</p>`;
 }
 const RECRUITER_LINE = '<p class="job-recruiter">Requirements change often. For the exact requirements for your situation, talk to a local recruiter.</p>';
 
@@ -364,6 +365,51 @@ function scoreParts(key, job) {
   return items;
 }
 
+const STUDY_ACTIONS = {
+  AR: 'Translate a rate, ratio or percentage story into an equation. Write the units beside each quantity and estimate before calculating.',
+  MK: 'Rearrange algebraic expressions and work through geometry examples on paper. Check by substituting the result back into the original expression.',
+  WK: 'Learn an unfamiliar word in a sentence, then explain why the closest distractor has a different meaning. Review it again on another day.',
+  PC: 'State the main idea in one sentence and point to the words that support your answer. Reject conclusions the passage never actually makes.',
+  GS: 'Build short explanations of biology, chemistry and physical-science concepts. Use a labelled diagram to check the relationship between terms.',
+  AS: 'Connect each shop tool or engine component to its purpose. Explain what would change if that component were missing or used incorrectly.',
+  MC: 'Draw the force direction before solving a lever, pulley or fluid-pressure problem. Explain the tradeoff between force and distance.',
+  EI: 'Trace a complete circuit, label voltage, current and resistance, then check a simple calculation with units. Distinguish series from parallel paths.',
+};
+function preparationBlock(key, job) {
+  const note = preparationFor(key, job.code);
+  const sections = new Set();
+  for (const path of job.rule) for (const term of path) {
+    const codes = term.c ? Object.keys(compositeParts(key, term.c)) : term.sum ? Object.keys(term.sum) : [];
+    for (const code of codes) {
+      if (code === 'VE') { sections.add('WK'); sections.add('PC'); }
+      else if (GUIDE[code]) sections.add(code);
+    }
+  }
+  const study = [...sections].map(code => `<li><a href="${GUIDE[code][0]}">${esc(GUIDE[code][1])}</a>: ${esc(STUDY_ACTIONS[code])}</li>`).join('\n        ');
+  const examples = scoreWalkthrough(job.rule);
+  return `
+    <section class="section job-score-reading">
+      <h2>How to Read the ${esc(job.code)} Score Requirement</h2>
+      <p>The box above records the minimums in the cited source. An AFQT percentile is different from a job composite or a sum of section standard scores. Meeting the branch AFQT minimum alone does not establish that the job requirements are met.</p>
+${examples.length > 1 ? '<p>Each path below is an alternative: meet every condition in one complete path. Do not combine the easiest conditions from different paths.</p>' : ''}
+      ${examples.length ? `<ol class="job-examples">${examples.map(line => `<li>${esc(line)}</li>`).join('')}</ol>` : '<p>This source lists no additional line-score condition beyond AFQT. That does not remove other entry requirements.</p>'}
+      <p>Examples are illustrative, not official score predictions. Use <a href="asvab-score-calculator.html">the score calculator</a> to explore the ASVAB scores you actually have; separate assessments and omitted sections still need official results.</p>
+    </section>
+    <section class="section job-preparation">
+      <h2>Preparing for ${esc(job.title)}</h2>
+      <p>${esc(note.application)}</p>
+      ${study ? `<h3>Turn your section results into practice</h3><ul class="job-study-actions">${study}</ul>` : '<p>This source uses a separate assessment rather than a supported job composite. Use the four AFQT study guides to build general verbal and math skills, and ask how the separate assessment is arranged.</p>'}
+      <p>Choose one weak included subject for your next session. Read its lesson, solve a short set without a calculator, explain every correction, then retry a similar problem on a later day. Practice-score changes are feedback for study, not a promise of an official qualifying score.</p>
+    </section>
+    <section class="section job-career-questions">
+      <h2>Before You Choose This Job</h2>
+      <p><strong>Ask about this role:</strong> ${esc(note.question)}</p>
+      <p>Compare the related jobs below by their actual duties as well as their score requirements. Two roles with similar minimums may involve very different work. Ask which specialty is specified in the contract, what is assigned later, and whether an opening is available.</p>
+      <p>The linked source identifies the edition used for this page. Some source editions are historical, so the listed code, minimums and duties need a current availability check. This content update does not mean the military has reissued or confirmed those requirements.</p>
+    </section>
+`;
+}
+
 function jobPage(key, job) {
   const b = DATA.BRANCHES[key];
   const file = jobFile(key, job);
@@ -384,7 +430,7 @@ function jobPage(key, job) {
   <header class="hero">
     <p class="hero-eyebrow">${esc(b.longName.toUpperCase())} ${esc(b.jobWord.toUpperCase())} ${esc(job.code)}</p>
     <h1>${esc(job.code)} ${esc(job.title)}</h1>
-    <p>ASVAB score requirements, what the job involves, and how to raise the scores that count</p>
+    <p>Score requirements from the cited source, study examples, and questions to ask before choosing a role</p>
   </header>
 
   <main class="content">
@@ -419,6 +465,7 @@ ${parts.length ? `
       </ul>
     </section>
 ` : ''}
+${preparationBlock(key, job)}
     <section class="section">
       <h2>Related ${esc(b.name)} Jobs</h2>
       <ul class="job-related">

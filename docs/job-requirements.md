@@ -11,6 +11,7 @@ Shipped 2026-09-26. Owner goal: organic traffic from job-level searches ("68W AS
 | Composites | `js/branch-composites.js`: Army line scores (reuses `irt-params.js`), Air Force MAGE (Segall 2004 Tables C.1-C.4 verbatim), Marine GT/MM/EL/CL (Segall sec. 2.5.2 transforms) |
 | Matcher | `js/job-matcher.js`: rule engine -> qualifies / close / notYet / unknown / other |
 | Options UI | `js/options-view.js` (shared), `my-options.html` + `js/page-my-options.js` (noindex), results card in `js/page-results.js`, calculator in `js/page-score-calculator.js` |
+| Preparation copy | `scripts/job-guidance.js`: explicit role-specific study applications and recruiter questions for all 99 featured jobs; rule-aware illustrative score examples |
 | Pages | `scripts/build-job-pages.js` generates `asvab-score-requirements.html`, `asvab-gt-score.html`, `<branch>-asvab-scores.html` (x5), `jobs/<branch>-<code>-<slug>.html` (featured jobs), and the `<!-- job-pages -->` sitemap block |
 | Gates | `validate-site.js` data contract; `tests/unit/job-pages.test.js` (drift, hrefs, hand-written minimum copy); `job-matcher` / `branch-composites` unit tests; e2e options + calculator flows |
 
@@ -62,3 +63,17 @@ To refresh: edit `js/job-requirements.js` (keep one job per line), bump the bran
 One friendly footer line on every page ("Requirements change often. For the exact requirements for
 your situation, talk to a local recruiter.") plus a neutral source line. No per-row warning labels,
 no em dashes.
+
+
+## November 29, 2026 content update
+
+All featured pages retain their URLs and now explain their actual score paths, give a role-specific
+study application, link the relevant subject lessons, and suggest a role-specific question for a
+recruiter. `scripts/job-guidance.js` fails on a missing editorial entry rather than publishing generic
+fallback copy. Examples use hypothetical composite values or standard scores of 50; they never
+claim an official qualifying result. Weighted sums, AND/OR paths, unsupported inputs and separate
+assessments have focused tests in `tests/unit/job-guidance.test.js`.
+
+This release does not change or re-verify military eligibility data. Source editions remain visible;
+Marine and Coast Guard sources can describe historical codes, and the pages explicitly require a
+current availability check. Do not treat a content modification date as a new source-verification date.

@@ -28,7 +28,7 @@ const RESOURCES = [
   ['asvab-math-formulas.html', 'Math formula sheet'],
   ['asvab-word-list.html', 'Vocabulary list'],
   ['asvab-study-plan.html', 'Study plan'],
-  ['about.html', 'About the ASVAB'],
+  ['about.html', 'About Mission ASVAB'],
   ['resources.html', 'All free resources'],
 ];
 const GUIDES = [
@@ -123,7 +123,7 @@ ${li(GUIDES, page, '              ')}
       <a href="asvab-score-requirements.html"${cur('asvab-score-requirements.html', page)}>Military Jobs by Score</a>
       <a href="my-options.html"${cur('my-options.html', page)}>See My Job Options</a>
       <a href="resources.html"${cur('resources.html', page)}>All Free Resources</a>
-      <a href="about.html"${cur('about.html', page)}>About the ASVAB</a>
+      <a href="about.html"${cur('about.html', page)}>About Mission ASVAB</a>
       <a href="login.html" data-nav-account${cur('login.html', page)}>Log in</a>
     </div>
     <div class="mobile-menu-group">
@@ -167,7 +167,7 @@ ${li(GUIDES, page, '          ')}
       </div>
     </div>
     <p class="disclaimer">This website is not affiliated with, endorsed by, or sponsored by the U.S. Department of Defense, any branch of the U.S. Armed Forces, or the official ASVAB program. "ASVAB" is a registered trademark of the U.S. Department of Defense. This is an independent practice resource only.</p>
-    <p class="copyright">&copy; <span id="year"></span> Mission ASVAB. For educational purposes only. <a href="privacy.html">Privacy policy</a></p>
+    <p class="copyright">&copy; <span id="year"></span> Mission ASVAB. For educational purposes only. <a href="privacy.html">Privacy policy</a> · <a href="about.html#contact">Contact</a></p>
   </footer>
   <!-- /site-footer -->`;
 }

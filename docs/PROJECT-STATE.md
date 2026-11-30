@@ -13,11 +13,18 @@ features were built; unchecked boxes there are not the current work queue.
 - The published container response includes GA4 Measurement ID `G-194WWZH8T0`. Installing the container loads its published tags; verify an actual collection request after deployment.
 - CSP allows the GTM loader and GA4 collection endpoints; inline scripts remain prohibited. Verify GA4 Realtime after deployment and container publication.
 
+## Publisher content and contact
+
+- `support@missionasvab.org` forwards through Cloudflare Email Routing to the owner's verified Gmail. The routing rule was Active and its MX records publicly resolved on November 29, 2026. Forwarding is inbound only; outgoing support-address replies are not configured. No end-to-end delivery test has been performed.
+- The About page explains the independent publisher, automated content checks, scoring limits, source editions and corrections, without a personal name. Footer Contact links go to `about.html#contact`.
+- All 99 featured job pages now include role-specific preparation notes, illustrative score-path walkthroughs and career questions from `scripts/job-guidance.js`. Eligibility data is unchanged and source freshness is not implied by this content update.
+- The study-guide landing view includes a static eight-subject lesson directory and worked study examples. Privacy text reflects active analytics, local flashcards and ads not yet enabled. Configure consent and update the policy before activating ads.
+
 ## Production Baseline
 
 - Static HTML/JavaScript application deployed from GitHub `main` to Cloudflare Workers static assets (`mission-asvab`). Workers Builds publishes `dist/` using `wrangler.jsonc`; GitHub CI validates on Ubuntu 24.04 (pinned for Playwright compatibility). The canonical production
   URL is `https://www.missionasvab.org`; the bare domain permanently redirects to `www`.
-- Thirty-five root pages plus 99 generated job pages in `jobs/`; account and admin data use Supabase project `rcspwkmrtukblvvdifer`.
+- Thirty-six root pages plus 99 generated job pages in `jobs/`; account and admin data use Supabase project `rcspwkmrtukblvvdifer`.
 - SEO foundation pass (Sep 2026): complete OG/twitter/favicon metadata and JSON-LD on all public
   pages, an OG share image, and five indexable resource pages (FAQ, scores guide, math formula
   sheet, word list, week-by-week study plan) cross-linked from footers and a homepage band.
@@ -97,18 +104,18 @@ features were built; unchecked boxes there are not the current work queue.
 
 ## Verification Baseline
 
-- `npm test` — 324 node:test/jsdom checks (includes the tests/unit/seo-pages.test.js contract: every root page must join the inline-JS gate, e2e smoke list, sitemap, and share-metadata standard).
-- `npm run test:e2e` — Chromium checks all 27 pages under the production Vercel headers,
+- `npm test` — 329 node:test/jsdom checks (includes the tests/unit/seo-pages.test.js contract: every root page must join the inline-JS gate, e2e smoke list, sitemap, and share-metadata standard).
+- `npm run test:e2e` — 10 Chromium checks, including all 135 pages under the production CSP, no-JavaScript lesson/contact access and narrow-screen job examples,
   then completes a 55-question guest AFQT flow, the 20-question APT-style predictor flow, and the
   18-question guest diagnostic/mission flow.
 - `node scripts/validate-site.js` — question pools, explanations, course shapes, diagnostic blueprint,
   mission catalog targets, and scoring.
 - `node scripts/check-no-inline-js.js` — strict CSP guard for every served page.
-- Vercel runs the unit, data/scoring, and no-inline-JS gates before publishing output.
-- Vercel excludes documentation and local developer-tool configuration from the static output.
+- GitHub CI runs unit, browser, data/scoring, inline-JS and distribution-build checks. Cloudflare Workers Builds independently builds and publishes `dist/`.
+- `scripts/build-dist.js` excludes documentation, tests and developer configuration from the static output.
 - Any change to an existing JavaScript file requires a `CACHE_VERSION` bump in
   `service-worker.js`. Bumps are cheap for returning visitors: content-hashed (`?v=`) entries are
-  copied from the old cache, so only changed files are downloaded again.
+  copied from the old cache, so only changed files are downloaded again. Production asset references use `/v/<hash>/` paths; legacy query-version handling remains supported.
 - CDN request budget: the Hobby plan caps Vercel CDN requests at 1M/month (exceeded Nov 11, 2026,
   which paused the project). Every same-origin file per page view counts, even CDN-cached ones. Keep
   the service worker registered only on app pages (`js/sw-register.js`), never background-refresh
@@ -127,7 +134,7 @@ features were built; unchecked boxes there are not the current work queue.
 - Supabase client expectations: `js/auth.js`, `js/dashboard.js`, `js/admin.js`
 - New database changes: `supabase/migrations/`
 - Deployment/security headers: `vercel.json`
-- Canonical production routing: Vercel project domains (`www` primary; bare domain → `www` 308)
+- Canonical production routing: Cloudflare Worker custom domain (`www`); bare domain redirects to `www`
 - Release history visible to users: Recent Updates in `index.html`
 
 ## Known Constraints and Next Priorities
