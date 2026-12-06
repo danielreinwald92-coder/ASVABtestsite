@@ -18,6 +18,7 @@ const SERVED_PAGES = [
   '/asvab-math-formulas.html',
   '/asvab-word-list.html',
   '/asvab-study-plan.html',
+  '/afqt-predictor-test.html',
   '/privacy.html',
   '/asvab-arithmetic-reasoning.html',
   '/asvab-word-knowledge.html',

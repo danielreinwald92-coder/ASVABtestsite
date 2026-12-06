@@ -24,7 +24,7 @@ features were built; unchecked boxes there are not the current work queue.
 
 - Static HTML/JavaScript application deployed from GitHub `main` to Cloudflare Workers static assets (`mission-asvab`). Workers Builds publishes `dist/` using `wrangler.jsonc`; GitHub CI validates on Ubuntu 24.04 (pinned for Playwright compatibility). The canonical production
   URL is `https://www.missionasvab.org`; the bare domain permanently redirects to `www`.
-- Thirty-six root pages plus 99 generated job pages in `jobs/`; account and admin data use Supabase project `rcspwkmrtukblvvdifer`.
+- Thirty-seven root pages (incl. the Dec 2026 `afqt-predictor-test.html` APT explainer) plus 99 generated job pages in `jobs/`; account and admin data use Supabase project `rcspwkmrtukblvvdifer`.
 - SEO foundation pass (Sep 2026): complete OG/twitter/favicon metadata and JSON-LD on all public
   pages, an OG share image, and five indexable resource pages (FAQ, scores guide, math formula
   sheet, word list, week-by-week study plan) cross-linked from footers and a homepage band.

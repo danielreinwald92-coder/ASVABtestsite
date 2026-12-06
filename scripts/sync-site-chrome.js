@@ -23,6 +23,7 @@ const PRACTICE = [
 const RESOURCES = [
   ['asvab-score-requirements.html', 'Jobs by ASVAB score'],
   ['asvab-gt-score.html', 'GT score guide'],
+  ['afqt-predictor-test.html', 'AFQT Predictor Test'],
   ['faq.html', 'ASVAB FAQ'],
   ['asvab-scores.html', 'Scores explained'],
   ['asvab-math-formulas.html', 'Math formula sheet'],
@@ -48,6 +49,7 @@ const PAGES = {
   'index.html': 'full', 'about.html': 'full', 'study-guide.html': 'full', 'resources.html': 'full',
   'faq.html': 'full', 'asvab-scores.html': 'full', 'asvab-math-formulas.html': 'full',
   'asvab-word-list.html': 'full', 'asvab-study-plan.html': 'full', 'asvab-score-calculator.html': 'full',
+  'afqt-predictor-test.html': 'full',
   'select-test.html': 'full', 'test-intro.html': 'full', 'results.html': 'full',
   'login.html': 'full', 'register.html': 'full', 'reset-password.html': 'full',
   'dashboard.html': 'footer', 'my-options.html': 'full', 'privacy.html': 'full',

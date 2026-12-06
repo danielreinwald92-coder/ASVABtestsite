@@ -28,7 +28,7 @@ Cloudflare Redirect Rule. Vercel may still build on push but no longer serves tr
 ## Architecture
 
 ```
-HTML Pages (all 35 root pages + generated jobs/*.html deployed; admin.html is served but gated by requireAdmin(). Documentation,
+HTML Pages (all 37 root pages + generated jobs/*.html deployed; admin.html is served but gated by requireAdmin(). Documentation,
 repository/tooling config and Playwright config are excluded — see .vercelignore; the buildCommand also strips tests/,
 scripts/ and package files from the served output after the build gates run):
 ├── index.html  select-test.html  test-intro.html  quiz.html  results.html
@@ -36,6 +36,8 @@ scripts/ and package files from the served output after the build gates run):
 ├── admin.html  login.html  register.html  reset-password.html
 └── faq.html  asvab-scores.html  asvab-math-formulas.html  asvab-word-list.html
     asvab-study-plan.html       # static indexable resource pages (SEO pass, no JS beyond shared helpers)
+    afqt-predictor-test.html    # APT explainer landing page (targets "AFQT predictor test" searches;
+                                #   CTA deep-links select-test.html?type=apt&start=1)
     privacy.html                # privacy policy (local storage, Supabase accounts, cookieless analytics,
                                 #   AdSense cookies); linked from the footer copyright line
     resources.html              # hub linking every free resource (menu "Resources" target)
