@@ -12,22 +12,14 @@ test('select-test: test-type cards get role/tabindex and respond to Enter', () =
   // (section checklist + preset cards). The cards remain keyboard-operable radios;
   // this test still verifies that. Anchor on a function in the rewritten file and
   // give the mocks what the hub wiring reads.
-  const AFQT = ['AR', 'WK', 'PC', 'MK'];
-  const FULL = ['GS', 'AR', 'WK', 'PC', 'MK', 'EI', 'AS', 'MC'];
-  const config = {
-    getSectionsForType: (t) => (t === 'full' ? FULL.slice() : AFQT.slice()),
-    getTestTypeFromSections: (s) => {
-      if (s.length === AFQT.length && AFQT.every((c, i) => s[i] === c)) return 'afqt';
-      if (s.length === FULL.length && FULL.every((c, i) => s[i] === c)) return 'full';
-      return s.length === 1 ? 'single' : 'custom';
-    },
-  };
+  const config = require('../../js/test-config.js');
+  const FULL = config.getSectionsForType('full');
   const { dom, document } = runPageScript('select-test.html', 'syncPickerUI', {
     localStorage: makeLocalStorage(),
     globals: {
       sessionStorage: makeLocalStorage(),
       MissionASVABConfig: config,
-      QuizManager: { getSectionInfo: (c) => ({ name: c, questionsPerTest: 10, timeLimit: 600 }) },
+      SECTION_CONFIG: Object.fromEntries(FULL.map(c => [c, { name: c, questionsPerTest: 10, timeLimit: 600 }])),
     },
   });
 
@@ -54,6 +46,10 @@ test('select-test: test-type cards get role/tabindex and respond to Enter', () =
   assert.strictEqual(full.getAttribute('aria-checked'), 'true');
   assert.strictEqual(diagnostic.classList.contains('selected'), false, 'previous selection cleared');
   assert.strictEqual(quick.classList.contains('selected'), false, 'other presets remain cleared');
+  full.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  assert.strictEqual(document.activeElement, diagnostic);
+  assert.strictEqual(diagnostic.getAttribute('aria-checked'), 'true');
+  assert.match(diagnostic.textContent, /20 min · 18 questions/);
 });
 
 // 3.3(b) — quiz answer options rendered by the engine are keyboard operable.

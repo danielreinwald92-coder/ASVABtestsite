@@ -54,6 +54,7 @@ function loadResults() {
 
   // Test type used when a user reports a question (4.3 — report-a-question).
   reviewTestType = results.testType || null;
+  window.trackPractice?.('practice_results_view', results.testType, results.mode);
 
   // Handle null AFQT (single section tests): show practice score, not a percentile
   const hasAFQT = typeof results.afqt === 'number';

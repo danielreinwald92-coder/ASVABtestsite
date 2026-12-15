@@ -6,7 +6,7 @@
       label: 'Starting-Point Diagnostic',
       title: '20-Minute Starting-Point Diagnostic',
       sectionCode: 'AR, WK, PC, MK',
-      description: 'A short, independent practice diagnostic across Arithmetic Reasoning, Mathematics Knowledge, Word Knowledge, and Paragraph Comprehension. It gives you a study starting point, not an official score or guaranteed predictor.',
+      description: 'Get an estimated AFQT score and a lesson based on the areas you need to practice.',
       startButtonText: 'Start 20-Minute Diagnostic',
       sections: ['AR', 'WK', 'PC', 'MK'],
       sectionOverrides: {
@@ -25,7 +25,7 @@
       label: 'AFQT Predictor',
       title: 'APT-Style AFQT Predictor',
       sectionCode: 'AR, WK, PC, MK',
-      description: 'A 20-question adaptive test across Arithmetic Reasoning, Word Knowledge, Paragraph Comprehension, and Mathematics Knowledge, shaped like the AFQT Predictor Test recruiters use. It predicts your AFQT with a likely range.',
+      description: 'Answer five adaptive questions per section for a predicted AFQT and likely range.',
       startButtonText: 'Start AFQT Predictor',
       sections: ['AR', 'WK', 'PC', 'MK'],
       sectionOverrides: {
@@ -40,7 +40,7 @@
       label: 'AFQT Practice',
       title: 'AFQT Practice Test',
       sectionCode: 'AR, WK, PC, MK',
-      description: 'The 4 sections that determine your AFQT score: Arithmetic Reasoning, Word Knowledge, Paragraph Comprehension, and Mathematics Knowledge.',
+      description: 'Practice the four math and verbal sections that contribute to your AFQT estimate.',
       startButtonText: 'Start AFQT Practice',
       sections: ['AR', 'WK', 'PC', 'MK']
     },
@@ -49,7 +49,7 @@
       label: 'Full ASVAB',
       title: 'Full ASVAB Practice',
       sectionCode: 'All 8',
-      description: 'Complete all 8 CAT-ASVAB sections for your AFQT score plus line scores that determine MOS qualification.',
+      description: 'Practice all eight sections to estimate your AFQT and Army line scores, then explore job options.',
       startButtonText: 'Start Full ASVAB Test',
       sections: ['GS', 'AR', 'WK', 'PC', 'MK', 'EI', 'AS', 'MC']
     }

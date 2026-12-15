@@ -26,7 +26,6 @@
     }
 
     .quiz-header {
-      background: var(--white);
       border-bottom: 1px solid var(--cream-200);
       padding: 1rem 2rem;
       position: sticky;
@@ -49,24 +48,13 @@
     }
 
     .quiz-title {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: var(--navy-900);
+      font: 700 1.55rem/1.1 var(--font-display);
+      color: var(--white);
     }
 
     .quiz-section {
-      background: var(--cream-100);
-      padding: 0.45rem 1rem;
-      border-radius: var(--r-sm);
-      font-family: var(--font-data);
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--navy-700);
+      font: 600 1rem/1.4 var(--font-data);
+      color: var(--gold-300);
     }
 
     .quiz-timer {
@@ -99,21 +87,17 @@
     }
 
     .quit-btn {
-      background: transparent;
-      border: 1px solid var(--cream-200);
-      padding: 0.6rem 1.25rem;
+      min-height: 44px;
+      background: var(--navy-900);
+      border: 1px solid #8295aa;
+      padding: .6rem 1.25rem;
       border-radius: var(--r-sm);
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-secondary);
+      font: 500 .9rem var(--font-body);
+      color: white;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
-
-    .quit-btn:hover {
-      border-color: var(--navy-800);
-      color: var(--navy-900);
-    }
+    .quit-btn:hover { background: var(--navy-700); }
+    .quit-btn:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 2px; }
 
     .progress-container {
       background: var(--white);
@@ -491,9 +475,9 @@
       .question-card { padding: 1.25rem; border-radius: var(--r-lg); }
       .question-text { font-size: 1.2rem; line-height: 1.5; }
 
-      .answers-container { gap: 0.75rem; margin-top: 1.5rem; }
+      .answers-container { gap: .65rem; margin-top: 1rem; }
       .answer-option {
-        padding: 1rem;
+        padding: .75rem 1rem;
         min-height: 56px; /* Touch-friendly */
       }
       .answer-letter { width: 32px; height: 32px; font-size: 0.9rem; }
@@ -527,7 +511,7 @@
         justify-content: space-between;
       }
       .quiz-info { flex: none; min-width: 100%; justify-content: center; order: 1; }
-      .quiz-section { font-size: 0.85rem; }
+      .quiz-section { text-align: center; font-size: .93rem; }
       .quiz-timer {
         order: -1;
         flex: 1;
@@ -628,7 +612,7 @@
   </style>
 </head>
 <body>
-  <header class="quiz-header">
+  <header class="quiz-header practice-map">
     <div class="quiz-header-inner">
       <div class="quiz-info">
         <span class="quiz-title">ASVAB Practice Test</span>

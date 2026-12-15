@@ -2,7 +2,7 @@
 // the bars and lands the jobs line once .play is set; this counts the numbers
 // up. With reduced motion the final values simply stay as rendered.
 (function () {
-  const report = document.querySelector('.report');
+  const report = document.querySelector('figure.report:not([hidden])');
   if (!report) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

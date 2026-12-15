@@ -54,6 +54,7 @@
       return failWith((typeof friendlyAuthError === 'function') ? friendlyAuthError(error) : error.message);
     }
 
+    if (data.session || data.user?.identities?.length) window.trackPractice?.('sign_up');
     let profileSaveFailed = false;
     const profileFields = { name, education, age: ageNum, zipcode };
     if (data.user && data.session) {

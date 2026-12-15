@@ -485,7 +485,7 @@
   <section class="hero">
     <div class="hero-copy">
       <h1>Know your ASVAB score before test day</h1>
-      <p class="hero-lede">Take a free practice test scored the way the real computer-adaptive ASVAB is scored. See your estimated AFQT, your line scores, and the military jobs you may qualify for in all five branches.</p>
+      <p class="hero-lede">Try free adaptive practice questions, get an estimated AFQT score and explore military jobs across five branches. Your official score may differ.</p>
       <div class="hero-actions">
         <a href="select-test.html" class="btn btn-gold hero-start">Start a free practice test</a>
         <a href="#sample" class="hero-try">Try one question first</a>
@@ -493,6 +493,7 @@
       <p class="hero-fine" id="heroFine">No account needed to practice. <a href="register.html" id="heroSignupBtn">Create a free account</a> to save your scores.</p>
     </div>
 
+    <aside class="report" id="returnLinks" hidden></aside>
     <figure class="report" aria-label="Example result from the full practice test: estimated AFQT 72, likely range 59 to 84, and 430 jobs you may qualify for across five branches.">
       <div class="report-top" aria-hidden="true">
         <span class="report-tag">Example result</span>
@@ -517,6 +518,13 @@
     </figure>
   </section>
 
+  <section class="practice-strip" aria-label="Your practice" hidden>
+    <div class="daily-bar">
+      <div><h2>Daily challenge</h2><span id="dailyStats"></span></div>
+      <button type="button" id="dailyStart" aria-controls="dailyPanel" aria-expanded="false">Start 5 questions →</button>
+    </div>
+    <div id="dailyPanel" data-src="js/quiz-data.js" data-explain-src="js/explanations.js" hidden></div>
+  </section>
   <section class="start" id="start">
     <div class="start-head">
       <h2>Choose where to start</h2>
@@ -577,6 +585,7 @@
   <section class="resources-band">
     <h2>Free ASVAB Resources</h2>
     <ul class="resources-list">
+      <li><a href="my-options.html#goal">My job goal</a><span>Save a job and compare your practice scores with its requirements</span></li>
       <li><a href="asvab-score-requirements.html">Military Jobs by Score</a><span>Minimum AFQT and the score every job needs, for all five branches</span></li>
       <li><a href="faq.html">ASVAB FAQ</a><span>Minimum scores, retakes, calculators, and test-day rules</span></li>
       <li><a href="asvab-score-calculator.html">Score Calculator</a><span>Turn your standard scores into an AFQT percentile and Army line scores</span></li>
@@ -603,6 +612,10 @@
       <p class="updates-subtitle">We're always improving Mission ASVAB. Here's what's new lately.</p>
       <ul class="updates-list">
         <li class="update-item">
+          <span class="update-date">Dec 14, 2026</span>
+          <span class="update-text">Compare practice tests at a glance, try five daily questions and track your job goal.</span>
+        </li>
+        <li class="update-item">
           <span class="update-date">Dec 6, 2026</span>
           <span class="update-text">Added a guide to the AFQT Predictor Test recruiters give, with what to expect and a free practice version.</span>
         </li>
@@ -613,10 +626,6 @@
         <li class="update-item">
           <span class="update-date">Nov 24, 2026</span>
           <span class="update-text">Made practice scores more accurate by setting each question's difficulty from over 40,000 real answers, and the diagnostic and tutor practice now show an estimated AFQT score instead of just percent correct.</span>
-        </li>
-        <li class="update-item">
-          <span class="update-date">Nov 9, 2026</span>
-          <span class="update-text">Made it faster to start a test (no name or checkbox required), made it clearer that diagnostic results show percent correct rather than an AFQT score, added "See my job options" to the menu, and tidied up the test picker and study guides.</span>
         </li>
       </ul>
     </div>
@@ -673,6 +682,11 @@
 <script defer src="/_vercel/insights/script.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.1/dist/umd/supabase.js" integrity="sha384-EjUdIVmzWliPzdzhxZ9ZoO0etXLKWuUPUftAGxP6qH6Lm4oLwoLaJR0Ba4pIDiDL" crossorigin="anonymous"></script>
   <script src="js/auth.js"></script>
+  <script src="js/mission-progress.js"></script>
+  <script src="js/mission-recommendations.js"></script>
+  <script src="js/streak.js"></script>
+  <script src="js/section-config.js"></script>
+  <script src="js/home-practice.js"></script>
   <script src="js/page-index-nav.js"></script>
   <script src="js/page-home-report.js"></script>
   <script src="js/offline-queue.js"></script>

@@ -1,6 +1,6 @@
 // Page logic for select-test.html (SP2 practice hub)
 // Externalized from an inline <script> (CSP script-src hardening).
-// Loaded at end of <body> after test-config.js / section-config.js / quiz-data.js.
+// Loaded at end of <body> after test-config.js / section-config.js.
 
 // --- Pure helpers (unit-tested) ---------------------------------------------
 
@@ -49,6 +49,7 @@ function deriveTestType(orderedSections) {
 
   const nameInput = document.getElementById('userName');
   const startBtn = document.getElementById('startBtn');
+  const sectionSource = { getSectionInfo: code => SECTION_CONFIG[code] };
   const picker = document.getElementById('sectionPicker');
   const summary = document.getElementById('pickerSummary');
   const tutorEl = document.getElementById('tutorToggle');
@@ -65,7 +66,7 @@ function deriveTestType(orderedSections) {
   // Build the section-picker rows from SECTION_CONFIG (full-test order).
   const allCodes = MissionASVABConfig.getSectionsForType('full');
   picker.innerHTML = allCodes.map((code) => {
-    const info = QuizManager.getSectionInfo(code) || {};
+    const info = SECTION_CONFIG[code] || {};
     const mins = Math.round((info.timeLimit || 0) / 60);
     return `
       <label class="picker-row" data-code="${code}">
@@ -84,8 +85,8 @@ function deriveTestType(orderedSections) {
       row.classList.toggle('checked', on);
       // Presets like the diagnostic use shorter sections; show their real size.
       const info = (activePreset && on && typeof MissionASVABConfig.getSectionSettings === 'function')
-        ? (MissionASVABConfig.getSectionSettings(activePreset, code, QuizManager) || {})
-        : (QuizManager.getSectionInfo(code) || {});
+        ? (MissionASVABConfig.getSectionSettings(activePreset, code, sectionSource) || {})
+        : (SECTION_CONFIG[code] || {});
       const meta = row.querySelector('.picker-meta');
       if (meta) meta.textContent = `${info.questionsPerTest || 0}q · ${Math.round((info.timeLimit || 0) / 60)}m`;
     });
@@ -118,8 +119,8 @@ function deriveTestType(orderedSections) {
     ordered.forEach((code) => {
       const canResolvePresetSettings = typeof MissionASVABConfig.getSectionSettings === 'function';
       const info = activePreset && canResolvePresetSettings
-        ? (MissionASVABConfig.getSectionSettings(activePreset, code, QuizManager) || {})
-        : (QuizManager.getSectionInfo(code) || {});
+        ? (MissionASVABConfig.getSectionSettings(activePreset, code, sectionSource) || {})
+        : (SECTION_CONFIG[code] || {});
       q += info.questionsPerTest || 0;
       secs += info.timeLimit || 0;
     });
@@ -139,7 +140,12 @@ function deriveTestType(orderedSections) {
   }
 
   // Preset cards set the selection to that preset's sections.
-  document.querySelectorAll('.test-type-card').forEach((card) => {
+  const cards = Array.from(document.querySelectorAll('.test-type-card'));
+  cards.forEach((card, index) => {
+    const details = MissionASVABConfig.getTestDetails(card.dataset.type, sectionSource);
+    const minutes = details.totalTimeMinutes;
+    const duration = minutes < 60 ? minutes + ' min' : Math.floor(minutes / 60) + ' hr ' + (minutes % 60) + ' min';
+    card.querySelector('.test-type-details').textContent = duration + ' · ' + details.totalQuestions + ' questions';
     card.setAttribute('role', 'radio');
     card.setAttribute('tabindex', '0');
     const choose = () => {
@@ -150,6 +156,13 @@ function deriveTestType(orderedSections) {
     };
     card.addEventListener('click', choose);
     card.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+      if (step) {
+        e.preventDefault();
+        const next = cards[(index + step + cards.length) % cards.length];
+        next.focus();
+        next.click();
+      }
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); choose(); }
     });
   });

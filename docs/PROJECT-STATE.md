@@ -1,13 +1,24 @@
 # Mission ASVAB — Current Project State
 
-Last verified: November 29, 2026
+Baseline verified November 29, 2026. Practice updates checked locally December 14, 2026.
 
 This is the compact handoff index for a new development session. Read `AGENTS.md` or
 `CLAUDE.md` first for binding rules, then use this file to locate current implementation
 state and remaining priorities. Historical files under `docs/superpowers/` explain how
 features were built; unchecked boxes there are not the current work queue.
 
+## Practice updates (December 14, 2026)
+
+- The homepage uses the current tab’s quiz state and this browser’s latest result, mission and job goal. Signed-in users with a future test date see a countdown. Shared browsers show local progress to anyone using the same profile.
+- `js/home-practice.js` selects AR, WK, MK, PC and a rotating technical subject by local calendar date. Questions and explanations load when opened. `missionasvab.daily.v1` holds today’s answer indices and completion dates with scores. Challenge streaks and the rolling average of up to seven sets are separate from test results and account history.
+- `my-options.html` saves one branch, code and title in `missionasvab.goal.v1`. The matcher reads the latest local result. Diagnostic, single-section and tutor results cannot supply job comparisons. No job requirements were refreshed.
+- The four preset cards use `getTestDetails` for durations and counts. Arrow keys move between presets. The picker, introduction, quiz and results share the `.practice-map` header style. Today’s Mission appears before the detailed section breakdown.
+- The picker and introduction read section metadata directly. They no longer execute or prefetch the bank or scoring libraries. The service worker still caches the offline shell in the background.
+
 ## Analytics setup
+
+- `js/analytics.js` queues GA4 events through the existing data layer. Compare `practice_start`, `practice_section_start`, `practice_section_complete`, `practice_complete` and `practice_results_view` by test type, mode and section where applicable. Section events apply to timed tests. Differences suggest drop-off, including people who resume later. Results views include reloads.
+- Additional events are `daily_start` on first answer, `daily_complete`, `lesson_complete` on first local completion, and `sign_up` on signup response with a session or identities. Custom parameters are limited to `test_type`, `practice_mode` and `practice_section`. Confirm reporting after deployment.
 
 - Google Tag Manager container `GTM-KV4C7MHR` is loaded by `js/analytics.js` on all pages except admin. The shared chrome generator preserves the head tag on generated pages.
 - The published container response includes GA4 Measurement ID `G-194WWZH8T0`. Installing the container loads its published tags; verify an actual collection request after deployment.
@@ -34,7 +45,7 @@ features were built; unchecked boxes there are not the current work queue.
   (static and JS-injected) replaced with stroke SVGs / section-code patch badges (Sep 6).
 - Product polish (Sep 6, 2026): vocab flashcard deck extended 30 -> 131 cards (append-only, SR
   state keyed by word so existing progress survives), llms.txt added for AI-assistant visibility,
-  quiz payload preloaded on quiz.html and prefetched from select-test/test-intro.
+  quiz payload preloaded on quiz.html. Only the engine is now prefetched from select-test/test-intro.
 - Indexing: app pages (quiz, results, dashboard, auth, admin, test-intro) send
   `X-Robots-Tag: noindex, follow` from `vercel.json` and are deliberately NOT disallowed in
   robots.txt (a Disallow would hide the header). The SEO contract test derives the sitemap's
@@ -84,7 +95,7 @@ features were built; unchecked boxes there are not the current work queue.
   shuffled keys), all blind-verified. Re-fit `A_SCALE.WK` on post-2026-09-27 data only
   (`docs/superpowers/notes/wk-revision-2026-09-26.md`).
 - The 20-minute Starting-Point Diagnostic uses 18 balanced AR/WK/PC/MK questions and returns
-  study priorities without presenting an AFQT percentile or official-test claim.
+  study priorities and an estimated AFQT percentile.
 - The question bank has 966 questions across eight Mission ASVAB practice sections, with
   complete explanation coverage and four AFQT plus four technical study courses.
 - Timed practice uses per-section CAT-style scored-question limits. General Science is
@@ -99,13 +110,12 @@ features were built; unchecked boxes there are not the current work queue.
   line-score weight matrix (mean 100/SD 20). Only the per-item (a,b,c) IRT parameters are
   estimated (from a 1–5 difficulty tag + published pool statistics); everything downstream is
   official public math. Results carry a `scoring_version` tag (`irt-v2` vs. legacy null) and
-  the results page shows a ±1 SE "likely range" band. Diagnostic mode and tutor mode are
-  unaffected. Full model: `docs/scoring-methodology.md`.
+  the results page shows a ±1 SE "likely range" band. See the November update above for diagnostic and tutor estimates. Full model: `docs/scoring-methodology.md`.
 
 ## Verification Baseline
 
 - `npm test` — 329 node:test/jsdom checks (includes the tests/unit/seo-pages.test.js contract: every root page must join the inline-JS gate, e2e smoke list, sitemap, and share-metadata standard).
-- `npm run test:e2e` — 10 Chromium checks, including all 135 pages under the production CSP, no-JavaScript lesson/contact access and narrow-screen job examples,
+- `npm run test:e2e` — 14 Chromium checks, including all 136 pages under the production CSP, no-JavaScript lesson/contact access and narrow-screen job examples,
   then completes a 55-question guest AFQT flow, the 20-question APT-style predictor flow, and the
   18-question guest diagnostic/mission flow.
 - `node scripts/validate-site.js` — question pools, explanations, course shapes, diagnostic blueprint,

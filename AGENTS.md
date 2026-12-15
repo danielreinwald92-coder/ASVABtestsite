@@ -4,8 +4,9 @@ Mission ASVAB - Static HTML/JS practice test site for military applicants prepar
 
 ## Core Features
 
-1. **Three Test Modes**
-   - Starting-Point Diagnostic (20 minutes): 18 balanced AR/WK/PC/MK questions; produces study priorities and no AFQT percentile
+1. **Four Test Presets**
+   - Starting-Point Diagnostic (20 minutes): 18 balanced AR/WK/PC/MK questions; produces study priorities and an estimated AFQT
+   - AFQT Predictor (25 minutes): 20 adaptive questions with a predicted AFQT range
    - AFQT Practice (~2 hours): AR, WK, PC, MK sections - calculates an estimated AFQT percentile
    - Full Army Assessment (~3 hours): All 8 Mission ASVAB sections - calculates estimated AFQT + 10 Army line scores
 
@@ -31,7 +32,7 @@ js/
 ├── quiz-engine.js          # Core quiz logic, timer, CAT slot materialization, offline queue,
 │                           #   render-time escaping, section-change toasts, resume/redirect guards
 ├── scoring.js              # AFQT (standard-score model) + Army line scores (sums of std scores)
-├── quiz-data.js            # Question bank, 902 questions (sections metadata lives in section-config.js)
+├── quiz-data.js            # Question bank, 966 questions (sections metadata lives in section-config.js)
 ├── section-config.js       # Single source of truth for section metadata (timing/counts/names)
 ├── explanations.js         # Per-question answer explanations, lazy via load-explanations.js (SP1)
 ├── courses.js              # AR/MK/WK/PC study courses (~217KB, lazy on study-guide.html)
@@ -43,14 +44,16 @@ js/
 ├── streak.js  study-plan.js  # Dashboard: derived streak + test-date countdown/paced plan (SP3)
 ├── spaced-repetition.js    # SM-2-lite scheduler + localStorage store for flashcard review (SP3)
 ├── share-card.js  pwa-install.js  # Local shareable score card + dismissible install prompt (SP3)
-├── test-config.js          # Test mode configs (diagnostic/quick/full + diagnostic blueprint)
+├── test-config.js          # Test mode configs (diagnostic/apt/quick/full + diagnostic blueprint)
 ├── auth.js                 # Supabase client singleton + session helpers + friendlyAuthError()
 │                           #   (maps raw Supabase auth errors to plain language on all auth pages)
 ├── offline-queue.js        # Flush queued (offline) test results when back online
 ├── admin.js  dashboard.js  # Admin panel + user dashboard logic
 ├── page-*.js               # Per-page logic (externalized; NO inline <script> — see CSP rule below)
 ├── focus-trap.js  mobile-menu.js  sw-register.js  year.js  # shared UI/PWA helpers
-├── analytics.js            # External GTM bootstrap (GTM-KV4C7MHR); GA4 configured in GTM
+├── analytics.js            # GTM bootstrap and practice events, no answers or scores
+├── home-practice.js        # Local daily challenge, resume links, latest score and mission
+├── page-my-options.js      # Latest result eligibility check and browser-local job goal
 css/shared.css              # Shared :root tokens, nav, mobile menu, reduced-motion, focus styles
 service-worker.js           # App-shell offline cache (bypasses Supabase/cross-origin/admin)
 manifest.json  robots.txt  .vercelignore

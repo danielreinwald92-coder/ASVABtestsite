@@ -78,6 +78,9 @@ class QuizEngine {
     } else if (!this.loadSavedState()) {
       // Generate fresh randomized questions for this test session
       this.generateNewTest();
+      globalThis.trackPractice?.('practice_start', this.testKind, this.mode);
+      this.saveState();
+      if (this.isSectioned()) globalThis.trackPractice?.('practice_section_start', this.testKind, this.mode, this.testSections[0]);
     }
 
     this.startTime = Date.now();
@@ -314,7 +317,9 @@ class QuizEngine {
       return;
     }
 
+    globalThis.trackPractice?.('practice_section_complete', this.testKind, this.mode, prevRange.code);
     this.activeSectionIndex++;
+    globalThis.trackPractice?.('practice_section_start', this.testKind, this.mode, this.sectionRanges[this.activeSectionIndex].code);
     const range = this.sectionRanges[this.activeSectionIndex];
     this.sectionTimeRemaining = range.timeLimit;
     this.currentQuestion = range.start;
@@ -1117,6 +1122,8 @@ class QuizEngine {
 
     sessionStorage.removeItem('quizState');
     sessionStorage.removeItem('generatedTest');
+    if (this.isSectioned()) globalThis.trackPractice?.('practice_section_complete', this.testKind, this.mode, this.testSections[this.activeSectionIndex]);
+    globalThis.trackPractice?.('practice_complete', this.testKind, this.mode);
     sessionStorage.removeItem('testConfig');
 
     const saved = await this.saveResultsToSupabase(quizResults);

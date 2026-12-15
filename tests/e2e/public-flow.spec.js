@@ -91,6 +91,7 @@ const SUPABASE_STUB = `
 
 async function isolateExternalServices(page) {
   await page.addInitScript(SUPABASE_STUB);
+  await page.route('https://www.googletagmanager.com/**', route => route.fulfill({ contentType: 'application/javascript', body: '' }));
   await page.route('**/_vercel/insights/script.js', (route) => route.fulfill({
     status: 200,
     contentType: 'application/javascript',
@@ -202,6 +203,9 @@ test('guest completes the 20-question APT-style predictor and sees a predicted A
   await expect(page.locator('.opt-chip')).toHaveCount(5);
   await expect(page.locator('.opt-tab')).toHaveCount(5);
   await expect(page.locator('#optSource')).toContainText('APT-Style AFQT Predictor');
+  await page.locator('#goalJob').selectOption('68W');
+  await page.locator('#goalForm button').click();
+  await expect(page.locator('#goalStatus')).toContainText('Your AFQT estimate ' + score);
   await page.locator('#opt-tab-navy').click();
   await expect(page.locator('#opt-panel-navy')).toBeVisible();
   await expect(page.locator('#opt-panel-army')).toBeHidden();
@@ -284,6 +288,105 @@ test('guest diagnostic finishes in 18 questions and yields a personalized missio
   await expect(page.locator('#afqtScore')).toHaveText(/^\d+$/);
   await expect(page.locator('#afqtPercentile')).toContainText('Based on 18 questions');
   await expect(page.locator('#missionPanel')).toBeVisible();
-  await expect(page.locator('#missionStartBtn')).toHaveAttribute('href', /study-guide\.html\?section=/);
+  const target = await page.locator('#missionStartBtn').getAttribute('href');
+  expect(target).toMatch(/study-guide\.html\?section=/);
+  const score = await page.locator('#afqtScore').textContent();
+  await page.goto('/');
+  await expect(page.locator('#returnLinks')).toContainText('Estimated AFQT ' + score);
+  await expect(page.locator('#returnLinks a[href^="study-guide"]')).toHaveAttribute('href', target);
   expect(errors).toEqual([]);
+});
+
+test('daily challenge resumes, locks answers and counts one completion per local day on mobile', async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.clock.setFixedTime(new Date(2026, 11, 14, 12));
+  await page.goto('/');
+  await page.locator('.hero-try').click();
+  const panel = page.locator('#dailyPanel');
+  const first = await panel.locator('p').first().innerText();
+  for (let i = 0; i < 5; i++) {
+    if (i === 1) {
+      await page.reload();
+      await page.locator('#dailyStart').click();
+    }
+    await expect(panel.locator('h3').first()).toContainText((i + 1) + ' / 5');
+    await panel.locator('button').first().click();
+    await expect(panel.locator('button:disabled')).toHaveCount(4);
+    await expect(panel.locator('p')).toHaveCount(2);
+    if (i < 4 && i !== 0) await panel.locator('.daily-next').click();
+  }
+  await expect(page.locator('#dailyStats')).toContainText('1-day streak');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  expect(await page.evaluate(() => window.dataLayer.filter(x => x[1] === 'daily_complete').length)).toBe(1);
+  await page.reload();
+  await page.locator('#dailyStart').click();
+  await expect(panel.locator('button:disabled')).toHaveCount(4);
+  await page.clock.setFixedTime(new Date(2026, 11, 15, 12));
+  await page.reload();
+  await page.locator('#dailyStart').click();
+  await expect(panel.locator('p').first()).not.toHaveText(first);
+  await expect(panel.locator('button:enabled')).toHaveCount(4);
+  for (let i = 0; i < 5; i++) {
+    await panel.locator('button').first().click();
+    if (i < 4) await panel.locator('.daily-next').click();
+  }
+  await expect(page.locator('#dailyStats')).toContainText('2-day streak');
+  await expect(page.locator('#dailyStats')).toContainText('Last 2 sets');
+  expect(await page.evaluate(() => localStorage.getItem('quizResults'))).toBeNull();
+});
+
+test('job goal persists on home and can be cleared without an account', async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/my-options.html');
+  await page.locator('#goalJob').selectOption('68W');
+  await page.locator('#goalForm button').click();
+  await expect(page.locator('#goalStatus')).toContainText('68W');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await page.goto('/');
+  await page.locator('#returnLinks a').filter({ hasText: '68W' }).click();
+  await expect(page.locator('#goalJob')).toHaveValue('68W');
+  await page.locator('#goalClear').click();
+  await page.reload();
+  await expect(page.locator('#goalJob')).toHaveValue('');
+});
+
+test('picker and intro defer bank, resume keeps the original test and analytics excludes free text', async ({ page }) => {
+  await isolateExternalServices(page);
+  const bank = [];
+  page.on('request', req => { if (req.url().includes('quiz-data.js')) bank.push(req.url()); });
+  await page.goto('/select-test.html?type=quick&start=1');
+  await expect(page.locator('#questionCount')).toHaveText('55');
+  expect(bank).toHaveLength(0);
+  await page.locator('#startBtn').click();
+  await expect(page.locator('.answer-option').first()).toBeVisible();
+  const events = await page.evaluate(() => window.dataLayer.filter(x => x[0] === 'event').map(x => [...x]));
+  expect(events.map(x => x[1])).toEqual(['practice_start', 'practice_section_start']);
+  expect(events[1][2]).toEqual({ send_to: 'G-194WWZH8T0', test_type: 'afqt', practice_mode: 'timed', practice_section: 'AR' });
+  const original = await page.evaluate(() => sessionStorage.getItem('generatedTest'));
+  await page.goto('/');
+  await page.getByText('Resume your test').click();
+  await expect(page.locator('.answer-option').first()).toBeVisible();
+  expect(await page.evaluate(() => sessionStorage.getItem('generatedTest'))).toBe(original);
+  expect(await page.evaluate(() => window.dataLayer.some(x => x[1] === 'practice_start'))).toBe(false);
+});
+
+test('phone picker shows all four presets above the start bar and the full plan fits a narrow screen', async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/select-test.html');
+  await page.evaluate(() => document.fonts.ready);
+  const last = page.locator('[data-type="full"]');
+  await expect(last).toContainText('2 hr 53 min · 110 questions');
+  const box = await last.boundingBox();
+  expect(box.y + box.height).toBeLessThanOrEqual((await page.locator('.start-bar').boundingBox()).y);
+  await last.click();
+  await page.locator('#startBtn').click();
+  await expect(page.locator('#sectionPlanBody tr')).toHaveCount(8);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await expect(page.locator('#questionCount')).toHaveText('110');
+  await expect(page.locator('#timeLimit')).toHaveText('173');
 });

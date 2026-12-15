@@ -25,7 +25,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Chakra+Petch:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="prefetch" href="js/quiz-data.js">
   <link rel="prefetch" href="js/quiz-engine.js">
   <link rel="stylesheet" href="css/shared.css">
   <link rel="manifest" href="manifest.json">
@@ -70,25 +69,12 @@
     }
 
     .page-header {
-      text-align: center;
-      margin-bottom: 3rem;
+      padding: clamp(1.1rem, 3vw, 2rem);
+      border-radius: var(--r-lg);
+      margin-bottom: 1.25rem;
     }
-
-    .page-header h1 {
-      font-family: var(--font-display);
-      text-transform: uppercase;
-      letter-spacing: 0.01em;
-      line-height: 1.05;
-      font-size: 2.9rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 0.5rem;
-    }
-
-    .page-header p {
-      font-size: 1.1rem;
-      color: var(--text-secondary);
-    }
+    .page-header h1 { font: 700 clamp(1.9rem, 4vw, 2.9rem)/1.08 var(--font-display); }
+    .page-header p { color: var(--cream-200); margin-top: .4rem; }
 
     /* Collapsed "practice by section" panel */
     .picker-details { margin: 0 0 2rem; border: 1.5px solid var(--cream-200); border-radius: var(--r-md); background: var(--white); }
@@ -102,132 +88,43 @@
     .picker-details[open] { padding: 0 1rem 1rem; }
     .picker-details[open] > summary { padding-left: 0.25rem; padding-right: 0.25rem; }
 
-    /* Test Type Selection */
-    .section-title {
-      font-family: var(--font-display);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 1.5rem;
-    }
-
+    /* Test presets */
     .test-type-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-
-    .test-type-card {
-      background: var(--white);
-      border: 2px solid var(--cream-200);
-      border-radius: var(--r-lg);
-      padding: 2rem;
-      cursor: pointer;
-      box-shadow: var(--shadow-1);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      position: relative;
-    }
-
-    .test-type-card:hover {
-      border-color: var(--gold-400);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-3);
-    }
-
-    .test-type-card:focus-visible {
-      outline: 3px solid var(--navy-900);
-      outline-offset: 3px;
-    }
-
-    .test-type-card.selected {
-      border-color: var(--navy-900);
-      box-shadow: var(--shadow-2);
-    }
-
-    .test-type-card.selected::after {
-      content: "✓";
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      width: 28px;
-      height: 28px;
-      background: var(--navy-900);
-      color: var(--white);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .test-type-badge {
-      display: inline-block;
-      padding: 0.35rem 0.75rem;
-      background: var(--cream-100);
-      border-radius: var(--r-pill);
-      font-family: var(--font-data);
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--navy-700);
+      gap: 1rem;
       margin-bottom: 1rem;
     }
-
-    .test-type-card.selected .test-type-badge {
-      background: var(--gold-300);
-      color: var(--navy-900);
+    .test-type-card {
+      position: relative;
+      background: white;
+      border: 2px solid #dce1e6;
+      border-radius: var(--r-md);
+      padding: 1.25rem;
+      cursor: pointer;
+      scroll-margin-block: 6rem 9rem;
     }
-
-    .test-type-name {
-      font-family: var(--font-display);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 0.5rem;
+    .test-type-card:hover { border-color: var(--gold-500); }
+    .test-type-card:focus-visible { outline: 3px solid var(--navy-600); outline-offset: 2px; }
+    .test-type-card.selected { border-color: var(--navy-700); background: #fff9ea; }
+    .test-type-card::after {
+      content: "";
+      position: absolute;
+      top: 1.15rem;
+      right: 1rem;
+      width: 1.4rem;
+      height: 1.4rem;
+      border: 2px solid #97a6b5;
+      border-radius: 50%;
     }
-
-    .test-type-desc {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.5rem;
-      line-height: 1.6;
+    .test-type-card.selected::after {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      box-shadow: inset 0 0 0 4px #fff9ea;
     }
-
-    .test-type-details {
-      display: flex;
-      gap: 1rem;
-      justify-content: space-between;
-      padding-top: 1rem;
-      border-top: 1px solid var(--cream-200);
-    }
-
-    .detail {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .detail-value {
-      font-family: var(--font-data);
-      font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      color: var(--navy-900);
-      font-size: 0.9rem;
-    }
-
-    .detail-label {
-      font-family: var(--font-data);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-secondary);
-    }
+    .test-type-name { font: 700 1.7rem/1.1 var(--font-display); padding-right: 2rem; }
+    .test-type-details { font: 600 .95rem/1.4 var(--font-data); color: var(--navy-700); margin: .45rem 0; }
+    .test-type-desc { font-size: .95rem; color: var(--text-secondary); line-height: 1.45; }
 
     /* Section Info */
     .section-info-box {
@@ -442,25 +339,14 @@
       .back-link { font-size: 0.85rem; }
 
       .main-content { padding: 1.5rem 1rem; }
-      .page-header { margin-bottom: 2rem; }
-      .page-header h1 { font-size: 2.2rem; }
-      .page-header p { font-size: 1rem; }
-
-      .section-title { font-size: 1.25rem; }
-
-      .test-type-grid,
-      .section-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .test-type-card { padding: 1.5rem; border-radius: var(--r-lg); }
-      .test-type-name { font-size: 1.5rem; }
-      .test-type-desc { font-size: 0.9rem; }
-
-      .test-type-details {
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
+      .page-header { margin-bottom: .75rem; }
+      .page-header p { font-size: .9rem; }
+      .test-type-grid, .section-grid { grid-template-columns: 1fr; gap: .6rem; }
+      .test-type-card { padding: .8rem 1rem; }
+      .test-type-name { font-size: 1.4rem; }
+      .test-type-details { font-size: .88rem; margin: .15rem 0; }
+      .test-type-desc { font-size: .9rem; }
+      .test-type-card::after { top: .8rem; }
 
       .section-card { padding: 1rem; border-radius: var(--r-md); }
       .section-name { font-size: 0.95rem; }
@@ -473,17 +359,6 @@
         font-size: 1rem;
         border-radius: var(--r-md);
       }
-    }
-
-    @media (max-width: 480px) {
-      .test-type-details { flex-wrap: nowrap; }
-      .test-type-details .detail-value { font-size: 0.85rem; }
-      .page-header h1 { font-size: 1.9rem; }
-      .test-type-card { padding: 1.25rem; }
-      .test-type-badge { font-size: 0.75rem; padding: 0.25rem 0.6rem; }
-      .test-type-name { font-size: 1.25rem; }
-      .detail-value { font-size: 1rem; }
-      .detail-label { font-size: 0.7rem; }
     }
 
     .tutor-toggle {
@@ -623,9 +498,9 @@
   <!-- /site-nav -->
 
   <main class="main-content">
-    <div class="page-header">
-      <h1>Choose Your Practice Test</h1>
-      <p>100% free, no registration required. Select the test type that fits your study needs.</p>
+    <div class="page-header practice-map">
+      <h1>Choose your practice test</h1>
+      <p>Free practice. No account needed.</p>
     </div>
 
     <div class="resume-banner" id="resumeBanner" hidden>
@@ -636,87 +511,26 @@
       </div>
     </div>
 
-    <!-- Test Type Selection -->
-    <h2 class="section-title">Test Type</h2>
     <div class="test-type-grid" role="radiogroup" aria-label="Test type">
       <div class="test-type-card selected" data-type="diagnostic">
-        <div class="test-type-badge">Start Here</div>
-        <h3 class="test-type-name">20-Minute Diagnostic</h3>
-        <p class="test-type-desc">Find your starting point across the four AFQT-related areas and get one clear study mission. Independent practice, not an official score.</p>
-        <div class="test-type-details">
-          <div class="detail">
-            <span class="detail-value">~20 min</span>
-            <span class="detail-label">Total Time</span>
-          </div>
-          <div class="detail">
-            <span class="detail-value">18 Questions</span>
-            <span class="detail-label">4 Areas</span>
-          </div>
-          <div class="detail">
-            <span class="detail-value">Study Mission</span>
-            <span class="detail-label">Results</span>
-          </div>
-        </div>
+        <h2 class="test-type-name">Starting-point diagnostic</h2>
+        <p class="test-type-details"></p>
+        <p class="test-type-desc">Find out what to study first and get a lesson.</p>
       </div>
-
       <div class="test-type-card" data-type="apt">
-        <div class="test-type-badge">APT-Style</div>
-        <h3 class="test-type-name">AFQT Predictor</h3>
-        <p class="test-type-desc">20 adaptive questions shaped like the AFQT Predictor Test recruiters give. Get a predicted AFQT with a likely range in about 25 minutes.</p>
-        <div class="test-type-details">
-          <div class="detail">
-            <span class="detail-value">~25 min</span>
-            <span class="detail-label">Total Time</span>
-          </div>
-          <div class="detail">
-            <span class="detail-value">20 Questions</span>
-            <span class="detail-label">AR, WK, PC, MK</span>
-          </div>
-          <div class="detail">
-            <span class="detail-value">Predicted AFQT</span>
-            <span class="detail-label">Results</span>
-          </div>
-        </div>
+        <h2 class="test-type-name">AFQT predictor</h2>
+        <p class="test-type-details"></p>
+        <p class="test-type-desc">Get a quick score estimate and likely range.</p>
       </div>
-
       <div class="test-type-card" data-type="quick">
-        <div class="test-type-badge">Full-Length AFQT</div>
-        <h3 class="test-type-name">AFQT Practice</h3>
-        <p class="test-type-desc">Focus on the 4 sections that determine your AFQT score, the score that decides whether you can enlist.</p>
-        <div class="test-type-details">
-          <div class="detail">
-            <span class="detail-value">~2 hours</span>
-            <span class="detail-label">Total Time</span>
-          </div>
-          <div class="detail">
-            <span class="detail-value">4 Sections</span>
-            <span class="detail-label">AR, WK, PC, MK</span>
-          </div>
-          <div class="detail">
-            <span class="detail-value">AFQT Score</span>
-            <span class="detail-label">Results</span>
-          </div>
-        </div>
+        <h2 class="test-type-name">AFQT practice</h2>
+        <p class="test-type-details"></p>
+        <p class="test-type-desc">Practice all four AFQT sections at full length.</p>
       </div>
-
       <div class="test-type-card" data-type="full">
-        <div class="test-type-badge">Comprehensive</div>
-        <h3 class="test-type-name">Full ASVAB</h3>
-        <p class="test-type-desc">Complete all 8 sections for your AFQT score plus the line scores that determine which military jobs you qualify for.</p>
-        <div class="test-type-details">
-          <div class="detail">
-            <span class="detail-value">~3 hours</span>
-            <span class="detail-label">Total Time</span>
-          </div>
-          <div class="detail">
-            <span class="detail-value">8 Sections</span>
-            <span class="detail-label">All Subtests</span>
-          </div>
-          <div class="detail">
-            <span class="detail-value">AFQT + Line Scores</span>
-            <span class="detail-label">Results</span>
-          </div>
-        </div>
+        <h2 class="test-type-name">Full ASVAB practice</h2>
+        <p class="test-type-details"></p>
+        <p class="test-type-desc">Get an AFQT estimate and Army line scores across eight sections.</p>
       </div>
     </div>
 
@@ -724,7 +538,7 @@
     <!-- Section practice + tutor mode are secondary paths: collapsed so the four
          test cards and the Start bar stay the focus (most visitors take a preset). -->
     <details class="picker-details" id="pickerDetails">
-      <summary class="picker-summary-toggle">Practice one section, or untimed tutor mode</summary>
+      <summary class="picker-summary-toggle">Choose sections or try tutor mode</summary>
       <div class="section-picker" id="sectionPicker" role="group" aria-label="Choose sections to practice">
         <!-- rows injected by js/page-select-test.js from SECTION_CONFIG -->
       </div>
@@ -750,11 +564,7 @@
   </main>
 
   <script src="js/test-config.js"></script>
-  <script src="js/irt.js"></script>
-  <script src="js/irt-params.js"></script>
-  <script src="js/penalty-table.js"></script>
   <script src="js/section-config.js"></script>
-  <script src="js/quiz-data.js"></script>
   <script src="js/page-select-test.js"></script>
 
   <!-- site-footer (generated by scripts/sync-site-chrome.js; edit there) -->

@@ -1,6 +1,6 @@
 // Page logic for test-intro.html
 // Externalized from an inline <script> (CSP script-src hardening).
-// Loaded at end of <body> after test-config.js / section-config.js / quiz-data.js,
+// Loaded at end of <body> after test-config.js / section-config.js,
 // so all referenced DOM elements already exist when this runs.
 (function () {
   const startBtn = document.getElementById('startBtn');
@@ -19,7 +19,7 @@
   // Calculate actual test details from quiz data
   function loadTestInfo() {
     const details = sections.reduce((currentDetails, code) => {
-      const sectionInfo = { ...(QuizManager.getSectionInfo(code) || {}), ...(sectionOverrides[code] || {}) };
+      const sectionInfo = { ...(window.SECTION_CONFIG[code] || {}), ...(sectionOverrides[code] || {}) };
       if (sectionInfo) {
         currentDetails.totalQuestions += sectionInfo.questionsPerTest;
         currentDetails.totalTimeSeconds += sectionInfo.timeLimit;
@@ -32,15 +32,13 @@
 
     if (isPreset) {
       const activeConfig = MissionASVABConfig.getTestConfig(testType);
-      document.getElementById('testBadge').textContent = activeConfig.label;
       document.getElementById('sectionTitle').textContent = activeConfig.title;
       document.getElementById('sectionDesc').textContent = activeConfig.description;
       document.getElementById('sectionCode').textContent = activeConfig.sectionCode;
     } else {
       // Custom section practice — label from the actual selection.
-      document.getElementById('testBadge').textContent = 'Custom Practice';
       document.getElementById('sectionTitle').textContent = sections.length === 1
-        ? (QuizManager.getSectionInfo(sections[0]) || {}).name || 'Section Practice'
+        ? (window.SECTION_CONFIG[sections[0]] || {}).name || 'Section Practice'
         : 'Custom Practice';
       document.getElementById('sectionDesc').textContent = 'Practice the sections you selected.';
       document.getElementById('sectionCode').textContent = sections.join(', ');
@@ -55,7 +53,7 @@
     const planBody = document.getElementById('sectionPlanBody');
     if (plan && planBody && mode !== 'tutor' && sections.length > 1) {
       planBody.innerHTML = sections.map((code) => {
-        const info = { ...(QuizManager.getSectionInfo(code) || {}), ...(sectionOverrides[code] || {}) };
+        const info = { ...(window.SECTION_CONFIG[code] || {}), ...(sectionOverrides[code] || {}) };
         if (!info) return '';
         return `<tr><td>${info.name}</td><td>${info.questionsPerTest}</td><td>${Math.round(info.timeLimit / 60)}</td></tr>`;
       }).join('');
@@ -66,7 +64,7 @@
       const timeEl = document.getElementById('timeLimit');
       if (timeEl && timeEl.parentElement) timeEl.parentElement.style.display = 'none';
       const badge = document.getElementById('testBadge');
-      if (badge) badge.textContent = 'Tutor Mode: Untimed';
+      if (badge) badge.textContent = 'Untimed tutor practice';
       const rulesTimed = document.getElementById('rulesTimed');
       const rulesTutor = document.getElementById('rulesTutor');
       if (rulesTimed) rulesTimed.hidden = true;

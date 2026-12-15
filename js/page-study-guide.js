@@ -567,6 +567,7 @@
       const pct = score / currentQuiz.length;
       const passed = pct >= currentChapter.quizConfig.passingScore;
       if (passed) {
+        if (!completedChapters[currentChapter.id]) window.trackPractice?.('lesson_complete');
         completedChapters[currentChapter.id] = true;
         localStorage.setItem('completedChapters', JSON.stringify(completedChapters));
         if (activeMissionId && typeof MissionASVABMissionProgress !== 'undefined') {

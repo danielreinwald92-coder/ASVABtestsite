@@ -32,7 +32,7 @@
   }
 
   // Standard scores + AFQT from a saved practice result (quizResults).
-  // Returns null when the result has no AFQT (diagnostic, single section, tutor).
+  // Returns null when the result is excluded from matching (diagnostic, single section, tutor).
   function scoresFromResults(results) {
     const S = root.MissionASVABScoring;
     if (!results || !S || results.testType === 'diagnostic' || results.mode === 'tutor' || typeof results.afqt !== 'number') return null;
@@ -181,7 +181,7 @@
     }
   }
 
-  const api = { render, bind, counts, scoresFromResults, jobHref };
+  const api = { render, bind, counts, scoresFromResults, jobHref, valueText };
   root.MissionASVABOptionsView = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -128,6 +128,17 @@
     </section>
     <p class="opt-source" id="optSource" hidden></p>
 
+    <section id="goal" hidden>
+      <h2>My job goal</h2>
+      <p>Pick a job to compare with your latest timed practice scores. Your goal stays on this browser.</p>
+      <form id="goalForm">
+        <label>Branch<select id="goalBranch"></select></label>
+        <label>Job<select id="goalJob" required></select></label>
+        <button class="btn btn-primary">Save goal</button>
+      </form>
+      <div id="goalStatus" role="status"></div>
+      <button id="goalClear" type="button" hidden>Remove goal</button>
+    </section>
     <div id="optView"></div>
 
     <section class="opt-empty" id="optEmpty" hidden>
@@ -198,6 +209,7 @@
   <script src="js/job-requirements.js"></script>
   <script src="js/job-matcher.js"></script>
   <script src="js/options-view.js"></script>
+  <script src="js/section-config.js"></script>
   <script src="js/page-my-options.js"></script>
   <script src="js/year.js"></script>
   <script src="js/mobile-menu.js"></script>
